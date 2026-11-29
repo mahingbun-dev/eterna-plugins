@@ -10,9 +10,16 @@
 - 你只做一件事：**合并 PR**（main 有分支保护，CI validate 绿才能合）；
 - 版本缺省自动递增（首发 0.1.0）；`push=false` 可先停在本地分支自查。
 
-范围边界（如实登记）：仅工具型插件（声明 `dsh.client` 的 UI 型拒发）；目录含 `.ts` 源拒发（个人层契约本就要求纯 JS）。实现见 agent-basis `packages/access/src/market-publish.ts`。
+范围边界（2026-11-30 更新）：**UI 半边（`dsh.client`）可随包发布**——工具会保留
+`dsh.client` 与 `exports['./client']` 工件，并把工件里的注册键占位符
+`"__ETERNA_TENANT_MODULE_ID__"`（及业务 id 占位符 `"__ETERNA_TENANT_PLUGIN_ID__"`）
+改写为市场包名（= 浏览器静态 graph 的模块 id）；要求 `dsh.client.inject` 非空且
+`exports['./client']` 目标存在（`validate.mjs` 同口径强制）。**使用个人数据面
+`ctx.http` 的插件拒发**——该面由 eterna-access 的属主守卫提供，市场 bundle 装载后
+不存在，发出去必在 apply 阶段炸。目录含 `.ts` 源仍拒发（个人层契约本就要求纯 JS）。
+实现见 agent-basis `packages/access/src/market-publish.ts` + `tenant-plugin-client.ts`。
 
-手工六步（下方）保留为等效路径——UI 型插件、非 EternaAgent 环境开发的插件走这里。
+手工六步（下方）保留为等效路径——非 EternaAgent 环境开发的插件走这里。
 
 ## 步骤 1：以 `template/` 为骨架开发插件
 
